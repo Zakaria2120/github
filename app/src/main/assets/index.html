@@ -174,7 +174,7 @@ function startGame(name){
 }
 function tapGame(name){
  let hits=0;const emoji=name==="قفزة النجوم"?"🌟":"🫧",noun=name==="قفزة النجوم"?"النجمة":"الفقاعة";
- area.innerHTML="<p>اضغط على "+noun+" كلما ظهرت. عندك 15 ثانية!</p><div id="tapCount">0 ضغطة</div><button class="play-target" id="tapTarget" aria-label="اضغط هنا">"+emoji+"</button>";
+ area.innerHTML='<p>اضغط على '+noun+' كلما ظهرت. عندك 15 ثانية!</p><div id="tapCount">0 ضغطة</div><button class="play-target" id="tapTarget" aria-label="اضغط هنا">'+emoji+'</button>';
  const target=$("tapTarget"),counter=$("tapCount");
  target.addEventListener("click",()=>{if(!running)return;hits++;counter.textContent=hits+" ضغطة";addPoints(5);target.style.transform="translate("+(Math.floor(Math.random()*61)-30)+"px,"+(Math.floor(Math.random()*25)-12)+"px)"});
  startClock(15,()=>finishGame("سجلت "+hits+" ضغطة"));
